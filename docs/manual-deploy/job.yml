@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: create-tables
+spec:
+  backoffLimit: 4
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: create-tables
+          image: auth-system:dev
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - create_tables.py
+          envFrom:
+            - secretRef:
+                name: auth-secret
+            - configMapRef:
+                name: auth-config
