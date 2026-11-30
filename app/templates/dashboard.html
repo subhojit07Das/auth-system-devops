@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Auth System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <h1>Welcome, {{ user.full_name }}</h1>
+        <p class="subtitle">Here are your account details</p>
+
+        <div class="account-details">
+            
+            <div class="detail-row">
+                <span class="detail-label">Email</span>
+                <span class="detail-value">{{ user.email }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Status</span>
+                {% if user.is_verified %}
+                    <span class="badge badge-verified">Verified</span>
+                {% else %}
+                    <span class="badge badge-unverified">Not verified</span>
+                {% endif %}
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Member since</span>
+                <span class="detail-value">{{ user.created_at.strftime('%d %b %Y') }}</span>
+            </div>
+
+        </div>
+
+        <form action="/logout" method="post">
+            <button type="submit">Log out</button>
+        </form>
+    </div>
+</body>
+</html>

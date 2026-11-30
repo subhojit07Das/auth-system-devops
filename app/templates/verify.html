@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify | Auth System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+
+    {% if success %}
+        <meta http-equiv="refresh" content="5;url=/">
+    {% endif %}
+
+</head>
+<body>
+    <div class="login-container">
+        {% if success %}
+            <h1>Email Verified</h1>
+            <p class="subtitle">Your account is ready. Taking you to Sign In in a few seconds...</p>
+            <a href="/" class="btn-link">Sign In Now</a>
+        {% else %}
+            <h1>Link Not Valid</h1>
+            <p class="subtitle">This verification link is invalid or has expired.</p>
+            <a href="/signup" class="btn-link">Back to Sign Up</a>
+        {% endif %}
+    </div>
+</body>
+</html>

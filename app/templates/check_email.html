@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check your email | Auth System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Check Your Registered email</h1>
+
+        {% if email %}
+            <p class="subtitle">We sent a verification link to <strong>{{ email }}</strong></p>
+        {% else %}
+            <p class="subtitle">We sent you a verification link. Please check your email</p>
+        {% endif %}
+
+    </div>
+    
+</body>
+</html>

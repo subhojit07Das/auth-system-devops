@@ -1,0 +1,237 @@
+/* FONT */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+/* COLORS & SETTINGS */
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-input: #f8fafc;
+    --radius: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #fce7f3 100%);
+}
+
+.login-container {
+    background: #fff;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 35px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.05);
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-container > p {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.link {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}
+
+.link p {
+    margin-top: 12px;
+}
+
+.forgot-link {
+    display: block;
+    text-align: right;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.btn-link {
+    display: block;
+    margin-top: 6px;
+    width: 100%;
+    padding: 13px;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: var(--primary);
+    border-radius: var(--radius);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-link:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 6px 16px rgba(78, 70, 229, 0.3);
+}
+
+.error,
+.message {
+    font-size: 14px;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+}
+
+.error {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+.message {
+    color: #166534;
+    background: #f0fdf4;
+}
+
+.account-details {
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-input);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    font-size: 14px;
+}
+
+.detail-row + .detail-row {
+    border-top: 1px solid var(--border);
+}
+
+.detail-label {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.detail-value {
+    font-weight: 500;
+    text-align: right;
+    word-break: break-word;
+}
+
+.badge {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.badge-verified {
+    color: #166534;
+    background: #bbf7d0;
+}
+
+.badge-unverified {
+    color: #fff;
+    background: #f95050;
+}
