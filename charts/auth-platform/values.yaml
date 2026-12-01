@@ -1,0 +1,30 @@
+replicaCount: 2
+
+image:
+  repository: auth-system
+  tag: dev
+  pullPolicy: IfNotPresent
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+config:
+  accessTokenExpireMinutes: "30"
+  smtpHost: mailpit
+  smtpPort: "1025"
+  baseUrl: http://localhost:8080
+
+existingSecret: auth-secret
+
+postgres:
+  image: postgres:17
+  storage: 1Gi
+  existingSecret: postgres-secret
+
+mailpit:
+  image: axllent/mailpit:latest
