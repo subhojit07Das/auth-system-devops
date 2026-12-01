@@ -24,7 +24,6 @@ from app.core.security import (
 from app.db.session import get_db
 from app.models.user import User
 from app.schemas.user import UserCreate
-from app.services.email_service import send_verification_email
 from app.schemas.auth import PasswordReset
 from app.services.email_service import send_reset_email, send_verification_email
 from app.services.user_service import (
